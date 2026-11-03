@@ -122,9 +122,9 @@ AdOpT writes its results below its own input tree
 ## Limits
 
 - Request bodies are capped at 32 MiB (`413` beyond).
-- Two jobs run concurrently; further submissions queue. Each solver run has
-  a 10-minute budget and is killed, with its process group, on timeout or
-  server shutdown.
+- Two jobs run concurrently; further submissions queue. Each solver run
+  has a budget (`SOLVER_TIMEOUT`, 10 minutes by default) and is killed,
+  with its process group, on timeout or server shutdown.
 - `?target=` must name a known target; the error lists them.
 
 ## Cross-origin browser access

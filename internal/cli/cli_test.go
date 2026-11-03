@@ -6,7 +6,9 @@ package cli
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 )
 
 func writeEnv(t *testing.T, body string) string {
@@ -153,5 +155,47 @@ func TestParseArgsVersion(t *testing.T) {
 	}
 	if !cfg.ShowVersion {
 		t.Error("-version should set ShowVersion")
+	}
+}
+
+// SOLVER_TIMEOUT defaults to 10m, is read from .env as a Go duration, is
+// overridden by -solver-timeout, and rejects an unparsable or non-positive
+// value with an error naming it.
+func TestParseArgsSolverTimeout(t *testing.T) {
+	t.Setenv("MEME_ENV_FILE", "")
+
+	cfg, err := ParseArgs([]string{"-env-file", filepath.Join(t.TempDir(), "none.env")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.SolverTimeout != 10*time.Minute {
+		t.Errorf("default SolverTimeout = %s, want 10m", cfg.SolverTimeout)
+	}
+
+	envPath := writeEnv(t, "SOLVER_TIMEOUT=30m\n")
+	cfg, err = ParseArgs([]string{"-env-file", envPath})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.SolverTimeout != 30*time.Minute {
+		t.Errorf(".env SolverTimeout = %s, want 30m", cfg.SolverTimeout)
+	}
+
+	cfg, err = ParseArgs([]string{"-env-file", envPath, "-solver-timeout", "45m"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.SolverTimeout != 45*time.Minute {
+		t.Errorf("flag SolverTimeout = %s, want 45m", cfg.SolverTimeout)
+	}
+
+	for _, bad := range []string{"thirty", "30", "0s", "-5m"} {
+		_, err := ParseArgs([]string{"-env-file", writeEnv(t, "SOLVER_TIMEOUT="+bad+"\n")})
+		if err == nil || !strings.Contains(err.Error(), bad) {
+			t.Errorf("SOLVER_TIMEOUT=%s: want an error naming the value, got %v", bad, err)
+		}
+	}
+	if _, err := ParseArgs([]string{"-env-file", envPath, "-solver-timeout", "0s"}); err == nil {
+		t.Error("-solver-timeout 0s must be rejected")
 	}
 }

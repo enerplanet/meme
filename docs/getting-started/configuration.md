@@ -18,6 +18,7 @@ the [environment guide](../operations/environment.md)).
 | `EXEC` | `-exec` | `false` | run real solvers vs. dry-run |
 | `API_KEY` | `-api-key` | *(empty)* | require this key in every payload; empty = auth off |
 | `CORS_ORIGINS` | `-cors-origins` | *(empty)* | comma-separated browser origins allowed via CORS; empty = CORS off |
+| `SOLVER_TIMEOUT` | `-solver-timeout` | `10m` | budget for each solver run, a Go duration; must be positive |
 
 **Version.** `meme -version` prints the build version and exits, and
 `GET /healthz` reports the same value next to the liveness status. `make build`

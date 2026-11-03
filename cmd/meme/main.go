@@ -26,9 +26,8 @@ import (
 )
 
 const (
-	solverTimeout   = 10 * time.Minute // per-run solver budget
-	maxParallelJobs = 2                // concurrent jobs (each may spawn a solver)
-	jobTTL          = 24 * time.Hour   // finished jobs older than this are GC'd
+	maxParallelJobs = 2              // concurrent jobs (each may spawn a solver)
+	jobTTL          = 24 * time.Hour // finished jobs older than this are GC'd
 	gcInterval      = 15 * time.Minute
 	shutdownGrace   = 10 * time.Second
 )
@@ -71,7 +70,7 @@ func main() {
 
 	var runner service.Runner
 	if cfg.Exec {
-		runner = service.CommandRunner{Timeout: solverTimeout}
+		runner = service.CommandRunner{Timeout: cfg.SolverTimeout}
 	}
 	store := service.NewJobStore()
 	store.StartGC(jobCtx, jobTTL, gcInterval)
@@ -109,7 +108,7 @@ func main() {
 	if len(cfg.CORSOrigins) > 0 {
 		cors = "enabled"
 	}
-	log.Printf("energymodel API listening on %s (exec=%v, auth %s, cors %s)", cfg.Addr, cfg.Exec, auth, cors)
+	log.Printf("energymodel API listening on %s (exec=%v, solver timeout %s, auth %s, cors %s)", cfg.Addr, cfg.Exec, cfg.SolverTimeout, auth, cors)
 
 	select {
 	case err := <-errCh:

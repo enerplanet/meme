@@ -18,12 +18,28 @@ the [environment guide](../operations/environment.md)).
 | `EXEC` | `-exec` | `false` | run real solvers vs. dry-run |
 | `API_KEY` | `-api-key` | *(empty)* | require this key in every payload; empty = auth off |
 | `CORS_ORIGINS` | `-cors-origins` | *(empty)* | comma-separated browser origins allowed via CORS; empty = CORS off |
+| `SOLVER_TIMEOUT` | `-solver-timeout` | `10m` | per-run solver budget as a Go duration (`30m`, `1h30m`); a run exceeding it is aborted |
 
 **Version.** `meme -version` prints the build version and exits, and
 `GET /healthz` reports the same value next to the liveness status. `make build`
 stamps it from the git tag (`0.1.0-alpha`, or `0.1.0-alpha-3-g1a2b3c4-dirty`
 once the tree has moved on), a `go install …@version` binary carries its
 module version, and a plain `go build` reports `dev`.
+
+**Solver budget.** Each solver run gets `SOLVER_TIMEOUT` of wall time
+(default `10m`); a run that exceeds it is killed with its process group, and
+`GET /jobs/{id}/status` reports `"state": "failed"`, `"timed_out": true`.
+Size the budget to your largest model: a full-year hourly plan run of a
+seven-building district needs about 15 minutes of CBC time, which is why
+[`environment/.env.dev`](https://github.com/enerplanet/meme/blob/main/environment/.env.dev) ships `SOLVER_TIMEOUT=30m`. An unparsable or
+non-positive value is rejected at startup, and the startup log prints the
+budget in effect. The budget only matters with `EXEC` enabled — dry-run
+emits files without solving.
+
+```bash
+echo 'SOLVER_TIMEOUT=30m' >> .env && make run
+# 2026/12/07 … energymodel API listening on :8080 (exec=false, solver budget 30m0s, …)
+```
 
 **Authentication.** Set `API_KEY` and every payload-bearing request
 (`/validate`, `/convert`, `/simulate`) must carry it as a top-level

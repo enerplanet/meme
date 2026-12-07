@@ -9,6 +9,15 @@ Go modules require (`v0.1.0-alpha`).
 
 ### Added
 
+- The per-run solver budget is configurable (#20): `SOLVER_TIMEOUT` in the
+  `.env` (a Go duration such as `30m`), overridden by the `-solver-timeout`
+  flag, in the same layering as `API_KEY` / `CORS_ORIGINS`; compose and the
+  Makefile `run` targets pass it through. The default stays `10m`, an
+  unparsable or non-positive value is rejected at startup naming the value,
+  and the startup log prints the budget in effect. `environment/.env.dev`
+  raises the dev budget to `30m`, roughly twice what a full-year hourly plan
+  run of a seven-building district needs — under the fixed 10-minute budget
+  CBC was killed mid-simplex about two thirds through that model.
 - `docs/roadmap.md`: the coverage roadmap. It records the 2026-10-25
   measurement of what each framework accepts natively against what the
   emitters write for the whole scenario and example corpus, lists the

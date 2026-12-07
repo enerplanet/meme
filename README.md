@@ -92,8 +92,9 @@ curl -s "localhost:8080/jobs/$ID/status" | jq .state            # queued -> runn
 curl -s -o result.zip "localhost:8080/jobs/$ID"
 ```
 
-Configuration (ports, work directory, `API_KEY`, `CORS_ORIGINS`) comes from
-CLI flags or a `.env` file; see [`.env.example`](.env.example) and the
+Configuration (ports, work directory, `API_KEY`, `CORS_ORIGINS`,
+`SOLVER_TIMEOUT`) comes from CLI flags or a `.env` file; see
+[`.env.example`](.env.example) and the
 [configuration guide](https://enerplanet.github.io/meme/getting-started/configuration/).
 
 ## Repository layout

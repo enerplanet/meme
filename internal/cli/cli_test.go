@@ -6,7 +6,9 @@ package cli
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 )
 
 func writeEnv(t *testing.T, body string) string {
@@ -97,8 +99,80 @@ func TestParseArgsDefaults(t *testing.T) {
 	if cfg.CORSOrigins != nil {
 		t.Errorf("CORS_ORIGINS default must be nil = CORS disabled, got %v", cfg.CORSOrigins)
 	}
+	if cfg.SolverTimeout != DefaultSolverTimeout {
+		t.Errorf("SOLVER_TIMEOUT default must be %s, got %s", DefaultSolverTimeout, cfg.SolverTimeout)
+	}
 	if cfg.EnvLoaded {
 		t.Error("expected EnvLoaded=false for missing file")
+	}
+}
+
+// SOLVER_TIMEOUT is read as a Go duration; -solver-timeout overrides it.
+func TestParseArgsSolverTimeout(t *testing.T) {
+	t.Setenv("MEME_ENV_FILE", "")
+	envPath := writeEnv(t, "SOLVER_TIMEOUT=30m\n")
+
+	cfg, err := ParseArgs([]string{"-env-file", envPath})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.SolverTimeout != 30*time.Minute {
+		t.Errorf(".env SOLVER_TIMEOUT=30m should apply, got %s", cfg.SolverTimeout)
+	}
+
+	cfg, err = ParseArgs([]string{"-env-file", envPath, "-solver-timeout", "1h30m"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.SolverTimeout != 90*time.Minute {
+		t.Errorf("CLI -solver-timeout should override .env, got %s", cfg.SolverTimeout)
+	}
+
+	// An empty value is "unset": the built-in default applies.
+	empty := writeEnv(t, "SOLVER_TIMEOUT=\n")
+	cfg, err = ParseArgs([]string{"-env-file", empty})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.SolverTimeout != DefaultSolverTimeout {
+		t.Errorf("empty SOLVER_TIMEOUT should fall back to %s, got %s", DefaultSolverTimeout, cfg.SolverTimeout)
+	}
+}
+
+// Unparsable or non-positive solver budgets are rejected at parse time — from
+// the .env even when a flag overrides it (a misconfigured file must not lurk
+// behind a flag), and from the flag itself — with an error naming the value.
+func TestParseArgsSolverTimeoutInvalid(t *testing.T) {
+	t.Setenv("MEME_ENV_FILE", "")
+
+	cases := []struct {
+		name  string
+		env   string   // .env body ("" -> none)
+		args  []string // extra CLI args
+		inErr string   // substring the error must contain
+	}{
+		{"env unparsable", "SOLVER_TIMEOUT=10 minutes\n", nil, `"10 minutes"`},
+		{"env zero", "SOLVER_TIMEOUT=0\n", nil, `"0"`},
+		{"env negative", "SOLVER_TIMEOUT=-5m\n", nil, `"-5m"`},
+		{"env unparsable despite flag", "SOLVER_TIMEOUT=nonsense\n", []string{"-solver-timeout", "30m"}, `"nonsense"`},
+		{"flag unparsable", "", []string{"-solver-timeout", "soon"}, "soon"},
+		{"flag zero", "", []string{"-solver-timeout", "0s"}, "0s"},
+		{"flag negative", "", []string{"-solver-timeout", "-1h"}, "-1h"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			envPath := filepath.Join(t.TempDir(), "none.env")
+			if tc.env != "" {
+				envPath = writeEnv(t, tc.env)
+			}
+			_, err := ParseArgs(append([]string{"-env-file", envPath}, tc.args...))
+			if err == nil {
+				t.Fatal("expected an error")
+			}
+			if !strings.Contains(err.Error(), tc.inErr) {
+				t.Errorf("error should name the value %s, got: %v", tc.inErr, err)
+			}
+		})
 	}
 }
 

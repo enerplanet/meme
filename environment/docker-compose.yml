@@ -21,13 +21,15 @@ services:
     working_dir: /src
     environment:
       # Unified vars, consumed by the Makefile's run target (?= lets the
-      # environment win over the in-file defaults). API_KEY / CORS_ORIGINS are
-      # forwarded as flags when set; empty keeps auth / CORS off.
+      # environment win over the in-file defaults). API_KEY / CORS_ORIGINS /
+      # SOLVER_TIMEOUT are forwarded as flags when set; empty keeps auth /
+      # CORS off and the built-in 10m solver budget.
       - ADDR=:${PORT:-8080}
       - WORK=${WORK:-/src/.work}
       - EXEC=${EXEC:-true}
       - API_KEY=${API_KEY:-}
       - CORS_ORIGINS=${CORS_ORIGINS:-}
+      - SOLVER_TIMEOUT=${SOLVER_TIMEOUT:-}
     volumes:
       - ..:/src
       - go-build:/root/.cache/go-build

@@ -39,6 +39,22 @@ func calliopeSolver(name string) string {
 	}
 }
 
+// calliope07Solver is the solver a Calliope 0.7 job is emitted with. "highs"
+// selects Calliope's direct HiGHS backend (config.build.backend), which has no
+// piecewise constraints in Calliope 0.7.0 and is measured on plan runs only;
+// any other highs job falls back to cbc on the pyomo backend.
+func calliope07Solver(j *model.Job) string {
+	if j.Experiment.Solver.Name != "highs" || j.Experiment.EffectiveMode() != model.ModePlan {
+		return calliopeSolver(j.Experiment.Solver.Name)
+	}
+	for _, t := range j.Model.Technologies {
+		if t.Performance.Kind() == model.PerfPiecewise {
+			return "cbc"
+		}
+	}
+	return "highs"
+}
+
 // Emitter writes a Calliope v0.7 model: a model.yaml with `config`,
 // `techs`, and `nodes`, CSV data tables for series-valued parameters, and JSON
 // sidecars for constraints / non-constant performance (applied by the
@@ -83,8 +99,9 @@ func (Emitter) Emit(j *model.Job, outDir string) (string, error) {
 	cfg.set("init", initN)
 
 	solve := newYAML()
-	solve.set("solver", calliopeSolver(j.Experiment.Solver.Name))
-	if so := calliopeSolverOptions(j.Experiment.Solver); so != nil {
+	solver := calliope07Solver(j)
+	solve.set("solver", solver)
+	if so := calliopeSolverOptions(solver, j.Experiment.Solver); so != nil {
 		solve.set("solver_options", so)
 	}
 	if r := j.Experiment.Reporting; r != nil {
@@ -111,6 +128,9 @@ func (Emitter) Emit(j *model.Job, outDir string) (string, error) {
 	// feasibility switch. Operate defaults < legacy
 	// experiment.solver.options.operate < first-class experiment.operate.
 	build := newYAML()
+	if solver == "highs" {
+		build.set("backend", "highs")
+	}
 	if mode == model.ModeOperate {
 		op := newYAML()
 		op.set("window", "12h")
@@ -448,14 +468,16 @@ func calliopeSpores(e *model.Experiment) *yamlNode {
 }
 
 // calliopeSolverOptions maps the canonical solver fields (time_limit seconds,
-// mip_gap, threads) onto config.solve.solver_options using the emitted
-// solver's own option names. Unmapped solvers get none (ValidateJob warns).
-func calliopeSolverOptions(s model.Solver) *yamlNode {
+// mip_gap, threads) onto config.solve.solver_options using the option names of
+// solver, the solver the model is emitted with. Unmapped solvers get none
+// (ValidateJob warns).
+func calliopeSolverOptions(solver string, s model.Solver) *yamlNode {
 	names := map[string][3]string{
 		"gurobi": {"TimeLimit", "MIPGap", "Threads"},
 		"cbc":    {"seconds", "ratioGap", "threads"},
+		"highs":  {"time_limit", "mip_rel_gap", "threads"},
 	}
-	keys, ok := names[calliopeSolver(s.Name)]
+	keys, ok := names[solver]
 	if !ok {
 		return nil
 	}

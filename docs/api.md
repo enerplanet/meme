@@ -65,7 +65,7 @@ that is honored approximately or dropped with notice.
 
 ```json
 // POST /validate?target=calliope  (single target)
-{ "valid": true, "warnings": ["solver \"highs\" is not usable with Calliope; emitting cbc instead"] }
+{ "valid": true, "warnings": ["solver \"highs\" runs on Calliope only for plan runs without piecewise performance; emitting cbc instead"] }
 
 // POST /validate?target=all  (one verdict per target; overall valid only when all are)
 { "valid": false, "targets": {

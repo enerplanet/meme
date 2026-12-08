@@ -224,13 +224,15 @@ func (Calliope) ValidateJob(j *model.Job) ([]string, error) {
 		}
 	}
 
-	// HiGHS cannot drive Calliope 0.7 (a pyomo/persistent-solver
-	// incompatibility); the emitter substitutes cbc.
-	if j.Experiment.Solver.Name == "highs" {
-		warns = append(warns, "solver \"highs\" is not usable with Calliope; emitting cbc instead")
+	// HiGHS cannot drive Calliope 0.7's pyomo backend (a persistent-solver
+	// incompatibility); where the direct HiGHS backend does not apply, the
+	// emitter substitutes cbc.
+	solver := calliope07Solver(j)
+	if j.Experiment.Solver.Name == "highs" && solver != "highs" {
+		warns = append(warns, "solver \"highs\" runs on Calliope only for plan runs without piecewise performance; emitting cbc instead")
 	}
-	if s := j.Experiment.Solver; calliopeSolverOptions(s) == nil && (s.TimeLimit != nil || s.MIPGap != nil || s.Threads != nil) {
-		warns = append(warns, fmt.Sprintf("solver %q: time_limit/mip_gap/threads are not mapped for this solver on calliope (mapped: gurobi, cbc); use config.solve.solver_options via native.calliope", s.Name))
+	if s := j.Experiment.Solver; calliopeSolverOptions(solver, s) == nil && (s.TimeLimit != nil || s.MIPGap != nil || s.Threads != nil) {
+		warns = append(warns, fmt.Sprintf("solver %q: time_limit/mip_gap/threads are not mapped for this solver on calliope (mapped: gurobi, cbc, highs); use config.solve.solver_options via native.calliope", s.Name))
 	}
 	return warns, nil
 }

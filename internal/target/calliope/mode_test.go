@@ -124,10 +124,36 @@ func TestCalliopeTimeSubset(t *testing.T) {
 	}
 }
 
-// HiGHS is not usable with Calliope; the emitter substitutes cbc and validation warns.
-func TestCalliopeSolverMapsHighsToCbc(t *testing.T) {
+// A plan run without piecewise performance that asks for highs is emitted for
+// Calliope's direct HiGHS backend, with the canonical solver fields mapped to
+// HiGHS option names.
+func TestCalliopeSolverHighsUsesHighsBackend(t *testing.T) {
 	j := loadSampleFor(t, model.TargetCalliope)
 	j.Experiment.Solver.Name = "highs"
+	limit, threads := 600.0, 4
+	j.Experiment.Solver.TimeLimit, j.Experiment.Solver.Threads = &limit, &threads
+	warns, err := validateFor(&j, model.TargetCalliope)
+	if err != nil {
+		t.Fatalf("validate: %v", err)
+	}
+	for _, w := range warns {
+		if strings.Contains(w, "highs") {
+			t.Errorf("unexpected highs warning: %s", w)
+		}
+	}
+	y := emitCalliope(t, j)
+	for _, want := range []string{"backend: highs", "solver: highs", "time_limit: 600", "threads: 4"} {
+		if !strings.Contains(y, want) {
+			t.Errorf("expected `%s` in model.yaml, got:\n%s", want, y)
+		}
+	}
+}
+
+// Outside plan mode a highs job stays on pyomo with cbc, and validation warns.
+func TestCalliopeSolverHighsFallsBackToCbc(t *testing.T) {
+	j := loadSampleFor(t, model.TargetCalliope)
+	j.Experiment.Solver.Name = "highs"
+	j.Experiment.Mode = model.ModeAlternatives
 	warns, err := validateFor(&j, model.TargetCalliope)
 	if err != nil {
 		t.Fatalf("validate: %v", err)
@@ -142,11 +168,8 @@ func TestCalliopeSolverMapsHighsToCbc(t *testing.T) {
 		t.Errorf("expected a highs->cbc warning, got %v", warns)
 	}
 	y := emitCalliope(t, j)
-	if !strings.Contains(y, "solver: cbc") {
-		t.Errorf("expected `solver: cbc` in model.yaml, got:\n%s", y)
-	}
-	if strings.Contains(y, "solver: highs") {
-		t.Errorf("highs must not be emitted for Calliope")
+	if !strings.Contains(y, "solver: cbc") || strings.Contains(y, "backend: highs") {
+		t.Errorf("expected cbc on the pyomo backend in model.yaml, got:\n%s", y)
 	}
 }
 

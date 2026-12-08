@@ -277,7 +277,7 @@ func run06(e *model.Experiment, st *state06) *yamlNode {
 	run := newYAML()
 	run.set("mode", mode06(mode))
 	run.set("solver", calliopeSolver(e.Solver.Name))
-	if so := calliopeSolverOptions(e.Solver); so != nil {
+	if so := calliopeSolverOptions(calliopeSolver(e.Solver.Name), e.Solver); so != nil {
 		run.set("solver_options", so)
 	}
 

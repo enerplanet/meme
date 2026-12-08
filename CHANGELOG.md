@@ -7,6 +7,15 @@ Go modules require (`v0.1.0-alpha`).
 
 ## [Unreleased]
 
+### Changed
+
+- Calliope 0.7: a plan run without piecewise performance that asks for
+  `solver.name: highs` is emitted for Calliope's direct HiGHS backend
+  (`config.build.backend: highs`) instead of being switched to `cbc`.
+  `solver.time_limit`, `mip_gap` and `threads` map to the HiGHS options
+  `time_limit`, `mip_rel_gap` and `threads`. Other run modes, models with
+  piecewise performance and Calliope 0.6 keep `cbc` with a warning.
+
 ### Added
 
 - `docs/roadmap.md`: the coverage roadmap. It records the 2026-10-25

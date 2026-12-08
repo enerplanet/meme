@@ -6,7 +6,9 @@ config:
       additional_math: additional_math.yaml
     extra_math: [additional_math]
   solve:
-    solver: cbc
+    solver: highs
+  build:
+    backend: highs
 techs:
   chp:
     base_tech: conversion

@@ -267,7 +267,7 @@ func (Calliope06) ValidateJob(j *model.Job) ([]string, error) {
 	if e.Solver.Name == "highs" {
 		warns = append(warns, "solver \"highs\" is not usable with Calliope; emitting cbc instead")
 	}
-	if s := e.Solver; calliopeSolverOptions(s) == nil && (s.TimeLimit != nil || s.MIPGap != nil || s.Threads != nil) {
+	if s := e.Solver; calliopeSolverOptions(calliopeSolver(s.Name), s) == nil && (s.TimeLimit != nil || s.MIPGap != nil || s.Threads != nil) {
 		warns = append(warns, fmt.Sprintf("solver %q: time_limit/mip_gap/threads are not mapped for this solver on calliope-0.6 (mapped: gurobi, cbc); use run.solver_options via native[\"calliope-0.6\"]", s.Name))
 	}
 	return warns, nil

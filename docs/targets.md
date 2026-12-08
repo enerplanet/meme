@@ -83,7 +83,9 @@ by property, what each target honors.
   `default_targets`, `aliases` and `versions`.
 - **Calliope 0.7 specifics** (all verified against `calliope==0.7.0`):
   - Run mode and solver names are translated to Calliope's own (`plan→base`,
-    `alternatives→spores`; `highs→cbc`). `experiment.custom_math` renders the
+    `alternatives→spores`). `highs` selects Calliope's direct HiGHS backend
+    (`config.build.backend: highs`) for plan runs without piecewise
+    performance; any other `highs` job is emitted with `cbc`. `experiment.custom_math` renders the
     linear-constraint IR to `additional_math.yaml`, registered via
     `config.init.math_paths` + `extra_math`.
   - 0.7.0 (vs. the earlier dev7 pin): data tables are spelled `table` /

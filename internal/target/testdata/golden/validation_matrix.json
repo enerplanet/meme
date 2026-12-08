@@ -305,10 +305,7 @@
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -325,10 +322,7 @@
       "verdict": "error: tech \"gas\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -375,7 +369,7 @@
     "calliope": {
       "verdict": "ok",
       "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "solver \"highs\" runs on Calliope only for plan runs without piecewise performance; emitting cbc instead"
       ]
     },
     "calliope-0.6": {
@@ -526,7 +520,7 @@
       "verdict": "ok",
       "warnings": [
         "experiment.solver.options.mga is deprecated; use experiment.alternatives (first-class fields win when both are set)",
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "solver \"highs\" runs on Calliope only for plan runs without piecewise performance; emitting cbc instead"
       ]
     },
     "calliope-0.6": {
@@ -562,10 +556,7 @@
       "verdict": "error: linear constraints is not supported by target \"adopt-net0\""
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -582,10 +573,7 @@
       "verdict": "error: linear constraints is not supported by target \"adopt-net0\""
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -602,10 +590,7 @@
       "verdict": "error: multi-port conversion (flows) is not supported by target \"adopt-net0\""
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -639,10 +624,7 @@
       "verdict": "error: tech \"gas_src\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -673,10 +655,7 @@
       "verdict": "error: tech \"ccgt\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -707,10 +686,7 @@
       "verdict": "error: tech \"modular\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -730,8 +706,7 @@
       "verdict": "ok",
       "warnings": [
         "model.periods are ignored by target \"calliope\" (single horizon); only a target with the multi_period capability plans over investment periods",
-        "tech \"old\": build_year is informational for calliope and not emitted",
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "tech \"old\": build_year is informational for calliope and not emitted"
       ]
     },
     "calliope-0.6": {
@@ -751,10 +726,7 @@
       "verdict": "error: tech \"pv\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -774,7 +746,7 @@
       "verdict": "ok",
       "warnings": [
         "experiment.solver.options.operate is deprecated; use experiment.operate (first-class fields win when both are set)",
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "solver \"highs\" runs on Calliope only for plan runs without piecewise performance; emitting cbc instead"
       ]
     },
     "calliope-0.6": {
@@ -796,10 +768,7 @@
       "verdict": "error: tech \"gas\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -849,8 +818,7 @@
     "calliope": {
       "verdict": "ok",
       "warnings": [
-        "costs.variable_om_quadratic on technologies [quad] is ignored by target \"calliope\" (its variable cost stays linear there)",
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "costs.variable_om_quadratic on technologies [quad] is ignored by target \"calliope\" (its variable cost stays linear there)"
       ]
     },
     "calliope-0.6": {
@@ -871,8 +839,7 @@
     "calliope": {
       "verdict": "ok",
       "warnings": [
-        "allow_unmet_demand.penalty_price is approximated on calliope: ensure_feasibility prices unmet demand at bigM, not the given penalty",
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "allow_unmet_demand.penalty_price is approximated on calliope: ensure_feasibility prices unmet demand at bigM, not the given penalty"
       ]
     },
     "calliope-0.6": {
@@ -905,10 +872,7 @@
       "verdict": "error: tech \"grid\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -930,8 +894,7 @@
     "calliope": {
       "verdict": "ok",
       "warnings": [
-        "storage.soc_profile on technologies [pumped] is ignored by target \"calliope\" (no fixed state-of-charge slot; the storage dispatch stays free there)",
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
+        "storage.soc_profile on technologies [pumped] is ignored by target \"calliope\" (no fixed state-of-charge slot; the storage dispatch stays free there)"
       ]
     },
     "calliope-0.6": {
@@ -952,10 +915,7 @@
       "verdict": "ok"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -989,10 +949,7 @@
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
     },
     "calliope": {
-      "verdict": "ok",
-      "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead"
-      ]
+      "verdict": "ok"
     },
     "calliope-0.6": {
       "verdict": "ok",
@@ -1025,7 +982,6 @@
     "calliope": {
       "verdict": "ok",
       "warnings": [
-        "solver \"highs\" is not usable with Calliope; emitting cbc instead",
         "transmission line_n1_n2: native.pypsa block is ignored when emitting for \"calliope\""
       ]
     },

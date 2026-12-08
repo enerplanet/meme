@@ -12,7 +12,7 @@ A single image that carries everything needed to **build**, **test**, and
 | **Calliope 0.6.8** | in a second venv (`/opt/calliope-0.6-venv`) on a **uv-managed Python 3.8** (its pins — numpy 1.20, pandas 1.3, pyomo 6.2, scikit-learn 0.23 — have no 3.12 wheels) — exposed as `calliope-0.6` (target `calliope-0.6`) |
 | **uv** | provisions the venvs and the extra interpreter (kept under `/opt/uv-python`; the system Python is untouched) |
 | **HiGHS** (`highspy`) | solves PyPSA (`solver.name: "highs"`, the default) |
-| **CBC** (apt `coinor-cbc`) | solves both Calliope releases — HiGHS cannot drive Calliope's pyomo backend, so `highs` is mapped to `cbc` with a warning |
+| **CBC** (apt `coinor-cbc`) | solves both Calliope releases — HiGHS cannot drive Calliope's pyomo backend, so `highs` is mapped to `cbc` with a warning, except for Calliope 0.7 plan runs without piecewise performance, which use Calliope's direct HiGHS backend |
 | **GLPK** (apt `glpk-utils`) | solves AdOpT-NET0 |
 
 With all of the above on `PATH`, the service runs in real-execution mode

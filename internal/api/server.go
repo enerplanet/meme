@@ -23,6 +23,9 @@ import (
 // against accidental or hostile multi-GB bodies).
 const maxBodyBytes = 32 << 20 // 32 MiB
 
+// prebuilt storcito inputs are ~4 MB of csv per node, the fork caps a case at 40 nodes
+const maxUnzippedBytes = 256 << 20 // 256 MiB
+
 // Server wires the target registry, executor, and async job store behind an
 // HTTP API. Executor defaults to a dry-run executor (no Python toolchain
 // needed); WorkRoot defaults to a temp dir; Store defaults to a fresh

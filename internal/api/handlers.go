@@ -5,8 +5,10 @@ package api
 
 import (
 	"bytes"
+	"compress/gzip"
 	"crypto/subtle"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -186,10 +188,10 @@ func (s Server) decodeJobRaw(w http.ResponseWriter, r *http.Request) ([]byte, mo
 		writeError(w, http.StatusBadRequest, err.Error())
 		return nil, model.Job{}, nil, false
 	}
-	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+	raw, err := readBody(w, r)
 	if err != nil {
 		code := http.StatusBadRequest
-		if _, tooBig := err.(*http.MaxBytesError); tooBig {
+		if _, tooBig := err.(*http.MaxBytesError); tooBig || errors.Is(err, errUnzippedTooBig) {
 			code = http.StatusRequestEntityTooLarge
 		}
 		writeError(w, code, "read body: "+err.Error())
@@ -207,6 +209,30 @@ func (s Server) decodeJobRaw(w http.ResponseWriter, r *http.Request) ([]byte, mo
 		return nil, model.Job{}, nil, false
 	}
 	return raw, job, targets, true
+}
+
+var errUnzippedTooBig = fmt.Errorf("gzip body unpacks to more than %d MiB", maxUnzippedBytes>>20)
+
+// readBody reads the capped body; with Content-Encoding gzip the cap holds for
+// the compressed bytes and maxUnzippedBytes for what they unpack to.
+func readBody(w http.ResponseWriter, r *http.Request) ([]byte, error) {
+	body := io.Reader(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+	if r.Header.Get("Content-Encoding") != "gzip" {
+		return io.ReadAll(body)
+	}
+	zr, err := gzip.NewReader(body)
+	if err != nil {
+		return nil, err
+	}
+	defer zr.Close()
+	raw, err := io.ReadAll(io.LimitReader(zr, maxUnzippedBytes+1))
+	if err != nil {
+		return nil, err
+	}
+	if len(raw) > maxUnzippedBytes {
+		return nil, errUnzippedTooBig
+	}
+	return raw, nil
 }
 
 // redactAPIKey strips the top-level api_key field from a raw payload before it

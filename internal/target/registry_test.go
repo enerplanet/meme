@@ -17,7 +17,7 @@ import (
 // with a message listing the known ones, Names() is stable and sorted, and
 // Defaults() leaves out the version variants.
 func TestRegistryResolution(t *testing.T) {
-	want := []model.Target{"adopt-net0", "calliope", "calliope-0.6", "pypsa"}
+	want := []model.Target{"adopt-net0", "adopt-net0-storcito", "calliope", "calliope-0.6", "pypsa"}
 	got := target.Names()
 	if len(got) != len(want) {
 		t.Fatalf("Names() = %v, want %v", got, want)
@@ -115,8 +115,8 @@ func TestVersionedTargets(t *testing.T) {
 // implementation's own profile exactly.
 func TestCapabilityMatrixAggregation(t *testing.T) {
 	matrix := target.CapabilityMatrix()
-	if len(matrix) != 4 {
-		t.Fatalf("matrix has %d targets, want 4", len(matrix))
+	if len(matrix) != 5 {
+		t.Fatalf("matrix has %d targets, want 5", len(matrix))
 	}
 	for _, name := range target.Names() {
 		impl, _ := target.For(name)

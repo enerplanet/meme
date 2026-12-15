@@ -87,6 +87,11 @@ var coverageExceptions = map[model.Target]map[model.Feature]string{
 	model.TargetCalliope: {
 		model.FeatIndexedParams: "TestMultiValuedIndexedRejectedForPyPSA (indexed Value round-trip + calliope acceptance)",
 	},
+	// prebuilt input, a canonical scenario can't carry it
+	model.TargetAdOptStorcito: {
+		model.FeatModePlan:   "storcito.TestEmit",
+		model.FeatModePareto: "storcito.TestEmit",
+	},
 }
 
 // TestCapabilityCoverage: every capability the matrix claims must be backed by

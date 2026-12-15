@@ -9,4 +9,5 @@ import (
 	_ "github.com/enerplanet/meme/internal/target/adoptnet0"
 	_ "github.com/enerplanet/meme/internal/target/calliope"
 	_ "github.com/enerplanet/meme/internal/target/pypsa"
+	_ "github.com/enerplanet/meme/internal/target/storcito"
 )

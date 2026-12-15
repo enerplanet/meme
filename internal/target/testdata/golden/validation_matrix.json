@@ -3,6 +3,9 @@
     "adopt-net0": {
       "verdict": "ok"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -19,6 +22,9 @@
   "adopt_emission.json": {
     "adopt-net0": {
       "verdict": "ok"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: emission_limits is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -37,6 +43,9 @@
     "adopt-net0": {
       "verdict": "ok"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: trade \"grid\": a time-series limit is not supported for target calliope (scalar only); pypsa and adopt-net0 honor it"
     },
@@ -50,6 +59,9 @@
   "adopt_min_emissions.json": {
     "adopt-net0": {
       "verdict": "ok"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: objective \"min_emissions\" is not supported by target \"adopt-net0-storcito\" (the runner would silently minimize cost)"
     },
     "calliope": {
       "verdict": "error: objective \"min_emissions\" is not supported by target \"calliope\" (the runner would silently minimize cost)"
@@ -68,6 +80,9 @@
         "experiment.solver.options.monte_carlo is deprecated; use experiment.monte_carlo (first-class fields win when both are set)"
       ]
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"monte_carlo\" is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: mode \"monte_carlo\" is not supported by target \"calliope\""
     },
@@ -81,6 +96,9 @@
   "adopt_node_override.json": {
     "adopt-net0": {
       "verdict": "ok"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -99,6 +117,9 @@
         "experiment.solver.options.pareto is deprecated; use experiment.pareto (first-class fields win when both are set)"
       ]
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: mode \"pareto\" is not supported by target \"calliope\""
     },
@@ -112,6 +133,9 @@
   "adopt_pv_climate.json": {
     "adopt-net0": {
       "verdict": "ok"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "error: tech pv: physics model \"pv\" requires a precomputed profile for target \"calliope\" (run the model externally and set performance.precomputed)"
@@ -127,6 +151,9 @@
     "adopt-net0": {
       "verdict": "ok"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -140,6 +167,9 @@
   "adopt_typicaldays.json": {
     "adopt-net0": {
       "verdict": "ok"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: time_aggregation is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "error: time_aggregation method \"typical_days\" is not supported by calliope (0.7 removed built-in clustering); only \"resample\" is honored"
@@ -155,6 +185,9 @@
     "adopt-net0": {
       "verdict": "ok"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: tech wind: physics model \"wind\" requires a precomputed profile for target \"calliope\" (run the model externally and set performance.precomputed)"
     },
@@ -168,6 +201,9 @@
   "calliope06_group_constraints.json": {
     "adopt-net0": {
       "verdict": "error: linear constraints is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: emission_limits is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -183,6 +219,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"gas_src\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: objective \"min_emissions\" is not supported by target \"adopt-net0-storcito\" (the runner would silently minimize cost)"
+    },
     "calliope": {
       "verdict": "error: objective \"min_emissions\" is not supported by target \"calliope\" (the runner would silently minimize cost)"
     },
@@ -196,6 +235,9 @@
   "calliope06_spores.json": {
     "adopt-net0": {
       "verdict": "error: mode \"alternatives\" is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"alternatives\" is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -211,6 +253,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"gen\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: time_aggregation is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: time_aggregation method \"typical_days\" is not supported by calliope (0.7 removed built-in clustering); only \"resample\" is honored"
     },
@@ -224,6 +269,9 @@
   "calliope_committable.json": {
     "adopt-net0": {
       "verdict": "error: committable operation is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: committable operation is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -239,6 +287,9 @@
     "adopt-net0": {
       "verdict": "error: multi-port conversion (flows) is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: multi-port conversion (flows) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -252,6 +303,9 @@
   "calliope_custommath.json": {
     "adopt-net0": {
       "verdict": "error: linear constraints is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: emission_limits is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -270,6 +324,9 @@
     "adopt-net0": {
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -283,6 +340,9 @@
   "calliope_hub_node.json": {
     "adopt-net0": {
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -304,6 +364,9 @@
     "adopt-net0": {
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok",
       "warnings": [
@@ -323,6 +386,9 @@
   "calliope_multi_node_supply.json": {
     "adopt-net0": {
       "verdict": "error: tech \"gas\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -344,6 +410,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"pv\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -358,6 +427,9 @@
     "adopt-net0": {
       "verdict": "error: mode \"operate\" is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"operate\" is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -371,6 +443,9 @@
   "calliope_operate_limits.json": {
     "adopt-net0": {
       "verdict": "error: mode \"operate\" is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"operate\" is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -392,6 +467,9 @@
     "adopt-net0": {
       "verdict": "error: tech conv: piecewise part-load performance is not supported by target \"adopt-net0\" (no native piecewise-efficiency representation)"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: tech conv: piecewise part-load performance is not supported by target \"adopt-net0-storcito\" (no native piecewise-efficiency representation)"
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -405,6 +483,9 @@
   "calliope_plan.json": {
     "adopt-net0": {
       "verdict": "error: tech \"pv\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok"
@@ -420,6 +501,9 @@
     "adopt-net0": {
       "verdict": "error: time_aggregation method \"resample\" is not supported by adopt-net0; only \"typical_days\" is honored"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: time_aggregation is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -433,6 +517,9 @@
   "calliope_source_native.json": {
     "adopt-net0": {
       "verdict": "error: area constraints is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: area constraints is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -450,6 +537,9 @@
   "calliope_spores.json": {
     "adopt-net0": {
       "verdict": "error: mode \"alternatives\" is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"alternatives\" is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -474,6 +564,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"grid\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -490,6 +583,9 @@
   "calliope_trade.json": {
     "adopt-net0": {
       "verdict": "error: tech \"gen\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok"
@@ -508,6 +604,9 @@
     "adopt-net0": {
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok"
     },
@@ -521,6 +620,9 @@
   "pypsa_alternatives.json": {
     "adopt-net0": {
       "verdict": "error: mode \"alternatives\" is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"alternatives\" is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -547,6 +649,9 @@
     "adopt-net0": {
       "verdict": "error: committable operation is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: committable operation is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: tech \"coal\": start-up/shut-down costs and min up/down times are not representable in Calliope 0.7 MILP math; drop them or supply native.calliope math"
     },
@@ -560,6 +665,9 @@
   "pypsa_constraints.json": {
     "adopt-net0": {
       "verdict": "error: linear constraints is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: linear constraints is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -581,6 +689,9 @@
     "adopt-net0": {
       "verdict": "error: linear constraints is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: linear constraints is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok",
       "warnings": [
@@ -600,6 +711,9 @@
   "pypsa_conversion.json": {
     "adopt-net0": {
       "verdict": "error: multi-port conversion (flows) is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: multi-port conversion (flows) is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -621,6 +735,9 @@
     "adopt-net0": {
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "error: copperplate is not supported for calliope (drop the transmission techs instead)"
     },
@@ -637,6 +754,9 @@
   "pypsa_emission.json": {
     "adopt-net0": {
       "verdict": "error: tech \"gas_src\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: emission_limits is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -658,6 +778,9 @@
     "adopt-net0": {
       "verdict": "error: time.weights are not supported by adopt-net0"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: tech \"pv\": annual_output_min/max are only supported for target pypsa (e_sum_min/e_sum_max)"
     },
@@ -671,6 +794,9 @@
   "pypsa_generators.json": {
     "adopt-net0": {
       "verdict": "error: tech \"ccgt\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -692,6 +818,9 @@
     "adopt-net0": {
       "verdict": "error: network model \"linear_power_flow\" is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: network model \"linear_power_flow\" is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: network model \"linear_power_flow\" is not supported by target \"calliope\""
     },
@@ -705,6 +834,9 @@
   "pypsa_modular.json": {
     "adopt-net0": {
       "verdict": "error: tech \"modular\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -725,6 +857,9 @@
   "pypsa_multi_period.json": {
     "adopt-net0": {
       "verdict": "error: tech \"new\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -750,6 +885,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"pv\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok",
       "warnings": [
@@ -769,6 +907,9 @@
   "pypsa_operate.json": {
     "adopt-net0": {
       "verdict": "error: mode \"operate\" is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"operate\" is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",
@@ -795,6 +936,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"gas\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok",
       "warnings": [
@@ -815,6 +959,9 @@
     "adopt-net0": {
       "verdict": "error: mode \"power_flow\" is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"power_flow\" is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: mode \"power_flow\" is not supported by target \"calliope\""
     },
@@ -828,6 +975,9 @@
   "pypsa_power_flow_reactive.json": {
     "adopt-net0": {
       "verdict": "error: mode \"power_flow\" is not supported by target \"adopt-net0\""
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"power_flow\" is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "error: mode \"power_flow\" is not supported by target \"calliope\""
@@ -845,6 +995,9 @@
   "pypsa_quadratic.json": {
     "adopt-net0": {
       "verdict": "error: tech \"peaker\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -868,6 +1021,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"cheap\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
+    },
     "calliope": {
       "verdict": "ok",
       "warnings": [
@@ -890,6 +1046,9 @@
     "adopt-net0": {
       "verdict": "error: mode \"stochastic\" is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: mode \"stochastic\" is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: mode \"stochastic\" is not supported by target \"calliope\""
     },
@@ -903,6 +1062,9 @@
   "pypsa_storage.json": {
     "adopt-net0": {
       "verdict": "error: tech \"grid\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -926,6 +1088,9 @@
   "pypsa_store.json": {
     "adopt-net0": {
       "verdict": "error: tech \"battery\": storage.depth_of_discharge is only supported for target calliope (storage_discharge_depth); adopt-net0 has no minimum-SOC slot"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -951,6 +1116,9 @@
     "adopt-net0": {
       "verdict": "ok"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "ok",
       "warnings": [
@@ -974,6 +1142,9 @@
     "adopt-net0": {
       "verdict": "error: tech \"gen\" (supply) has no adopt_net0 database mapping (only pv/wind/heat_pump physics and storage map); model it via nodes.\u003cnode\u003e.native.adopt-net0 naming a database technology"
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: trade (import/export) is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: trade \"market\": a time-series price is not supported for target calliope (scalar only)"
     },
@@ -987,6 +1158,9 @@
   "pypsa_transmission.json": {
     "adopt-net0": {
       "verdict": "error: transmission is not supported by target \"adopt-net0\" yet (adopt_net0 Networks are not mapped); model exchange via trade or nodes.\u003cn\u003e.native.adopt-net0"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: target \"adopt-net0-storcito\" runs a prebuilt input: leave technologies, transmission and trade empty"
     },
     "calliope": {
       "verdict": "ok",
@@ -1008,6 +1182,9 @@
     "adopt-net0": {
       "verdict": "error: committable operation is not supported by target \"adopt-net0\""
     },
+    "adopt-net0-storcito": {
+      "verdict": "error: committable operation is not supported by target \"adopt-net0-storcito\""
+    },
     "calliope": {
       "verdict": "error: tech \"ccgt\": start-up/shut-down costs and min up/down times are not representable in Calliope 0.7 MILP math; drop them or supply native.calliope math"
     },
@@ -1021,6 +1198,9 @@
   "sample_payload (adapted per target)": {
     "adopt-net0": {
       "verdict": "ok"
+    },
+    "adopt-net0-storcito": {
+      "verdict": "error: multi-port conversion (flows) is not supported by target \"adopt-net0-storcito\""
     },
     "calliope": {
       "verdict": "ok",

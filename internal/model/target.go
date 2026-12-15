@@ -15,4 +15,6 @@ const (
 	TargetCalliope06 Target = "calliope-0.6" // Calliope 0.6 (version variant of TargetCalliope)
 	TargetPyPSA      Target = "pypsa"
 	TargetAdOpt      Target = "adopt-net0"
+	// STORCITO fork of AdOpT: runs a prebuilt input_data tree with its own driver
+	TargetAdOptStorcito Target = "adopt-net0-storcito"
 )

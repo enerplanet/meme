@@ -24,6 +24,8 @@ type Native struct {
 	Calliope   json.RawMessage `json:"calliope,omitempty"`
 	Calliope06 json.RawMessage `json:"calliope-0.6,omitempty"`
 	AdOpt      json.RawMessage `json:"adopt-net0,omitempty"`
+	// settings and files of a prebuilt STORCITO input, see target/storcito
+	AdOptStorcito json.RawMessage `json:"adopt-net0-storcito,omitempty"`
 }
 
 // For returns the raw block for a target (nil-safe).
@@ -40,6 +42,8 @@ func (n *Native) For(t Target) json.RawMessage {
 		return n.Calliope06
 	case TargetAdOpt:
 		return n.AdOpt
+	case TargetAdOptStorcito:
+		return n.AdOptStorcito
 	}
 	return nil
 }
@@ -48,7 +52,7 @@ func (n *Native) For(t Target) json.RawMessage {
 // native block.
 func (n *Native) otherTargets(sel Target) []Target {
 	var out []Target
-	for _, t := range []Target{TargetPyPSA, TargetCalliope, TargetCalliope06, TargetAdOpt} {
+	for _, t := range []Target{TargetPyPSA, TargetCalliope, TargetCalliope06, TargetAdOpt, TargetAdOptStorcito} {
 		if t != sel && len(n.For(t)) > 0 {
 			out = append(out, t)
 		}

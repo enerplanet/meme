@@ -23,3 +23,9 @@ var PyPSARun string
 //
 //go:embed adoptnet0_run.py
 var AdOptNET0Run string
+
+// StorcitoRun drives the STORCITO fork through storcito.model_api. The plan
+// prepends BASE, OUT and SOLVER.
+//
+//go:embed storcito_run.py
+var StorcitoRun string

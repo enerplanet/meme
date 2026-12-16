@@ -16,6 +16,8 @@ services:
     build:
       context: ..
       dockerfile: environment/Dockerfile
+      args:
+        STORCITO_PACKAGE: ${STORCITO_PACKAGE:-}
     image: ${IMAGE_TAG:-meme-env:latest}
     restart: unless-stopped
     working_dir: /src
@@ -53,6 +55,8 @@ services:
     build:
       context: ..
       dockerfile: environment/Dockerfile
+      args:
+        STORCITO_PACKAGE: ${STORCITO_PACKAGE:-}
     working_dir: /src
     volumes:
       - ..:/src
@@ -67,6 +71,8 @@ services:
     build:
       context: ..
       dockerfile: environment/Dockerfile
+      args:
+        STORCITO_PACKAGE: ${STORCITO_PACKAGE:-}
     working_dir: /src
     volumes:
       - ..:/src

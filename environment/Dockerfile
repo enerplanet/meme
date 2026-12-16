@@ -75,6 +75,17 @@ RUN uv venv --python 3.8 --python-preference only-managed /opt/calliope-0.6-venv
     && uv pip install --python /opt/calliope-0.6-venv/bin/python --no-cache -r /tmp/requirements-calliope-0.6.txt \
     && ln -s /opt/calliope-0.6-venv/bin/calliope /usr/local/bin/calliope-0.6
 
+# storcito ships its own adopt_net0, so it gets a venv and doesn't clash with the pypi one.
+# empty skips it, .env.ccus sets the pinned git url
+ARG STORCITO_PACKAGE=""
+RUN if [ -n "$STORCITO_PACKAGE" ]; then \
+        uv venv --python /usr/local/bin/python3 /opt/storcito-venv \
+        && uv pip install --python /opt/storcito-venv/bin/python --no-cache "$STORCITO_PACKAGE" \
+        && printf '#!/bin/sh\nexec /opt/storcito-venv/bin/python "$@"\n' > /usr/local/bin/storcito-python \
+        && chmod +x /usr/local/bin/storcito-python \
+        && storcito-python -c "from storcito.model_api import ModelApi"; \
+    fi
+
 # Sanity-check that every framework and the solver import/resolve cleanly.
 # (adopt_net0 doesn't expose __version__, so read it from package metadata.)
 RUN python -c "import importlib.metadata as m; import pypsa, adopt_net0, highspy; \

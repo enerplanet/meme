@@ -76,10 +76,17 @@ RUN uv venv --python 3.8 --python-preference only-managed /opt/calliope-0.6-venv
     && ln -s /opt/calliope-0.6-venv/bin/calliope /usr/local/bin/calliope-0.6
 
 # storcito ships its own adopt_net0, so it gets a venv and doesn't clash with the pypi one.
-# empty skips it, .env.ccus sets the pinned git url
+# empty skips it, .env.ccus sets the pinned git url.
+# the mirror is private: the gh_token secret is only seen by this git fetch, not kept in the image
 ARG STORCITO_PACKAGE=""
-RUN if [ -n "$STORCITO_PACKAGE" ]; then \
-        uv venv --python /usr/local/bin/python3 /opt/storcito-venv \
+RUN --mount=type=secret,id=gh_token,required=false \
+    if [ -n "$STORCITO_PACKAGE" ]; then \
+        if [ -s /run/secrets/gh_token ]; then \
+            export GIT_CONFIG_COUNT=1 \
+                GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/gh_token)@github.com/.insteadOf" \
+                GIT_CONFIG_VALUE_0="https://github.com/"; \
+        fi \
+        && uv venv --python /usr/local/bin/python3 /opt/storcito-venv \
         && uv pip install --python /opt/storcito-venv/bin/python --no-cache "$STORCITO_PACKAGE" \
         && printf '#!/bin/sh\nexec /opt/storcito-venv/bin/python "$@"\n' > /usr/local/bin/storcito-python \
         && chmod +x /usr/local/bin/storcito-python \

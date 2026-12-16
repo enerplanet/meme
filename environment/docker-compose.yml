@@ -18,6 +18,7 @@ services:
       dockerfile: environment/Dockerfile
       args:
         STORCITO_PACKAGE: ${STORCITO_PACKAGE:-}
+      secrets: [gh_token]
     image: ${IMAGE_TAG:-meme-env:latest}
     restart: unless-stopped
     working_dir: /src
@@ -57,6 +58,7 @@ services:
       dockerfile: environment/Dockerfile
       args:
         STORCITO_PACKAGE: ${STORCITO_PACKAGE:-}
+      secrets: [gh_token]
     working_dir: /src
     volumes:
       - ..:/src
@@ -73,6 +75,7 @@ services:
       dockerfile: environment/Dockerfile
       args:
         STORCITO_PACKAGE: ${STORCITO_PACKAGE:-}
+      secrets: [gh_token]
     working_dir: /src
     volumes:
       - ..:/src
@@ -83,6 +86,11 @@ services:
 volumes:
   go-build:
   go-mod:
+
+# read-only token for the private storcito mirror, export GH_TOKEN before the ccus build
+secrets:
+  gh_token:
+    environment: GH_TOKEN
 
 # The key must equal the name and this block must stay exactly as it is:
 # Compose labels the network with the key, and every repository joining

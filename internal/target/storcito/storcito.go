@@ -143,7 +143,7 @@ func (Storcito) Emit(j *model.Job, outDir string) (string, error) {
 }
 
 // Plan writes run.py (internal/scripts/storcito_run.py) with BASE, OUT and
-// SOLVER on top.
+// SOLVER on top. It runs in the storcito venv (see environment/Dockerfile).
 func (Storcito) Plan(j *model.Job, entrypoint string, dirs target.RunDirs) (target.RunPlan, error) {
 	solver := j.Experiment.Solver.Name
 	if solver == "" {
@@ -156,7 +156,7 @@ func (Storcito) Plan(j *model.Job, entrypoint string, dirs target.RunDirs) (targ
 	return target.RunPlan{
 		Target:     model.TargetAdOptStorcito,
 		Entrypoint: entrypoint,
-		Command:    []string{"python", "run.py"},
+		Command:    []string{"storcito-python", "run.py"},
 		WorkDir:    dirs.RunDir,
 	}, nil
 }

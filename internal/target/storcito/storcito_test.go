@@ -100,4 +100,7 @@ func TestPlan(t *testing.T) {
 	if plan.Target != model.TargetAdOptStorcito {
 		t.Errorf("plan target %s", plan.Target)
 	}
+	if plan.Command[0] != "storcito-python" {
+		t.Errorf("plan runs %v, want the storcito venv", plan.Command)
+	}
 }

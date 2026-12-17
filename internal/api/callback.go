@@ -6,15 +6,30 @@ package api
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
+	"log"
 	"mime/multipart"
 	"net/http"
+	"net/url"
 	"strconv"
 	"time"
 
+	"github.com/enerplanet/meme/internal/model"
 	"github.com/enerplanet/meme/internal/service"
 )
+
+// notify posts a finished job to its callback_url and notes the outcome in the
+// job log.
+func (s Server) notify(rec *service.JobRecord, job model.Job) {
+	if err := sendCallback(s.JobContext, job.CallbackURL, s.CallbackSecret, job.SessionID, rec); err != nil {
+		rec.AppendLog("callback failed: " + err.Error())
+		log.Printf("job %s: callback failed: %v", rec.ID(), err)
+		return
+	}
+	rec.AppendLog("callback sent")
+}
 
 // waits before each try; the platform may be restarting when a long run ends
 var callbackDelays = []time.Duration{0, 10 * time.Second, time.Minute, 5 * time.Minute}
@@ -23,7 +38,7 @@ var callbackClient = &http.Client{Timeout: 5 * time.Minute}
 
 // sendCallback posts a finished job to the platform. Network errors and 5xx
 // are retried, a 4xx is final.
-func sendCallback(ctx context.Context, url, secret string, sessionID int64, rec *service.JobRecord) error {
+func sendCallback(ctx context.Context, to, secret string, sessionID int64, rec *service.JobRecord) error {
 	var err error
 	for _, delay := range callbackDelays {
 		select {
@@ -32,7 +47,7 @@ func sendCallback(ctx context.Context, url, secret string, sessionID int64, rec 
 			return ctx.Err()
 		}
 		var retry bool
-		retry, err = postCallback(ctx, url, secret, sessionID, rec)
+		retry, err = postCallback(ctx, to, secret, sessionID, rec)
 		if err == nil || !retry {
 			return err
 		}
@@ -40,12 +55,12 @@ func sendCallback(ctx context.Context, url, secret string, sessionID int64, rec 
 	return err
 }
 
-func postCallback(ctx context.Context, url, secret string, sessionID int64, rec *service.JobRecord) (retry bool, err error) {
+func postCallback(ctx context.Context, to, secret string, sessionID int64, rec *service.JobRecord) (retry bool, err error) {
 	body, contentType, err := callbackBody(sessionID, rec)
 	if err != nil {
 		return false, err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, body)
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, to, body)
 	if err != nil {
 		return false, err
 	}
@@ -55,6 +70,11 @@ func postCallback(ctx context.Context, url, secret string, sessionID int64, rec 
 	}
 	resp, err := callbackClient.Do(req)
 	if err != nil {
+		// url.Error repeats the url, which may carry the platform's ?secret=
+		var uerr *url.Error
+		if errors.As(err, &uerr) {
+			err = uerr.Err
+		}
 		return true, err
 	}
 	defer resp.Body.Close()

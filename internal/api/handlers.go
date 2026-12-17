@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -103,6 +104,12 @@ func (s Server) handleSubmit(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if job.CallbackURL != "" {
+		if u, err := url.Parse(job.CallbackURL); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			writeError(w, http.StatusBadRequest, "callback_url must be an absolute http(s) URL")
+			return
+		}
+	}
 	var warnings []string
 	for _, t := range targets {
 		warns, err := target.ValidateFor(&job, t)
@@ -137,7 +144,12 @@ func (s Server) handleSubmit(w http.ResponseWriter, r *http.Request) {
 	if job.SessionID != 0 {
 		s.Store.Link(job.SessionID, rec)
 	}
-	go s.Executor.Execute(s.JobContext, rec, job, targets)
+	go func() {
+		s.Executor.Execute(s.JobContext, rec, job, targets)
+		if job.CallbackURL != "" {
+			s.notify(rec, job)
+		}
+	}()
 
 	resp := map[string]any{
 		"scheduled":  true,

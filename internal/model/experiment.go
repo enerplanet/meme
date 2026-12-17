@@ -439,4 +439,6 @@ type Job struct {
 	Experiment Experiment `json:"experiment"`
 	// the platform's id for the run, echoed back and used to cancel it
 	SessionID int64 `json:"session_id,omitempty"`
+	// where the finished job is posted (bundle or error), see api/callback.go
+	CallbackURL string `json:"callback_url,omitempty"`
 }

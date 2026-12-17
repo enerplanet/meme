@@ -85,8 +85,8 @@ RUN --mount=type=secret,id=gh_token,required=false \
     if [ -n "$STORCITO_PACKAGE" ]; then \
         if [ -s /run/secrets/gh_token ]; then \
             export GIT_CONFIG_COUNT=1 \
-                GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/gh_token)@github.com/.insteadOf" \
-                GIT_CONFIG_VALUE_0="https://github.com/"; \
+                GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/gh_token)@github.com/THD-Spatial-AI/.insteadOf" \
+                GIT_CONFIG_VALUE_0="https://github.com/THD-Spatial-AI/"; \
         fi \
         && uv venv --python /usr/local/bin/python3 /opt/storcito-venv \
         && uv pip install --python /opt/storcito-venv/bin/python --no-cache "$STORCITO_PACKAGE" "$COATI_PACKAGE" \

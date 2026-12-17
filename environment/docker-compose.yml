@@ -30,6 +30,7 @@ services:
       - API_KEY=${API_KEY:-}
       - CORS_ORIGINS=${CORS_ORIGINS:-}
       - SOLVER_TIMEOUT=${SOLVER_TIMEOUT:-}
+      - CALLBACK_SECRET=${CALLBACK_SECRET:-}
     volumes:
       - ..:/src
       - go-build:/root/.cache/go-build

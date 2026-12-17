@@ -30,9 +30,11 @@ EXEC_FLAG   := $(if $(filter 1 true yes on,$(EXEC)),-exec,)
 API_KEY        ?=
 CORS_ORIGINS   ?=
 SOLVER_TIMEOUT ?=
+CALLBACK_SECRET ?=
 API_FLAG     := $(if $(API_KEY),-api-key '$(API_KEY)',)
 CORS_FLAG    := $(if $(CORS_ORIGINS),-cors-origins '$(CORS_ORIGINS)',)
 TIMEOUT_FLAG := $(if $(SOLVER_TIMEOUT),-solver-timeout '$(SOLVER_TIMEOUT)',)
+CALLBACK_FLAG := $(if $(CALLBACK_SECRET),-callback-secret '$(CALLBACK_SECRET)',)
 
 GO          := go
 GOFLAGS     :=
@@ -58,10 +60,10 @@ build: ## Compile the server binary into bin/
 
 # --- Run --------------------------------------------------------------------
 run: build ## Build and run the API (EXEC=1 enables real solvers; default dry-run)
-	$(BIN) -addr $(ADDR) -work $(WORK) $(EXEC_FLAG) $(API_FLAG) $(CORS_FLAG) $(TIMEOUT_FLAG)
+	$(BIN) -addr $(ADDR) -work $(WORK) $(EXEC_FLAG) $(API_FLAG) $(CORS_FLAG) $(TIMEOUT_FLAG) $(CALLBACK_FLAG)
 
 run-exec: build ## Build and run the API with real solver execution
-	$(BIN) -addr $(ADDR) -work $(WORK) -exec $(API_FLAG) $(CORS_FLAG) $(TIMEOUT_FLAG)
+	$(BIN) -addr $(ADDR) -work $(WORK) -exec $(API_FLAG) $(CORS_FLAG) $(TIMEOUT_FLAG) $(CALLBACK_FLAG)
 
 # --- Source hygiene ----------------------------------------------------------
 fmt: ## Format all Go sources

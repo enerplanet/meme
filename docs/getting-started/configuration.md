@@ -19,6 +19,7 @@ the [environment guide](../operations/environment.md)).
 | `API_KEY` | `-api-key` | *(empty)* | require this key in every payload; empty = auth off |
 | `CORS_ORIGINS` | `-cors-origins` | *(empty)* | comma-separated browser origins allowed via CORS; empty = CORS off |
 | `SOLVER_TIMEOUT` | `-solver-timeout` | `10m` | per-run solver budget as a Go duration (`30m`, `1h30m`); a run exceeding it is aborted |
+| `CALLBACK_SECRET` | `-callback-secret` | *(empty)* | sent as `X-Callback-Secret` when a job posts its result to its `callback_url` |
 
 **Version.** `meme -version` prints the build version and exits, and
 `GET /healthz` reports the same value next to the liveness status. `make build`

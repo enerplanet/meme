@@ -34,15 +34,16 @@ const DefaultSolverTimeout = 10 * time.Minute
 
 // Config is the fully-resolved server configuration.
 type Config struct {
-	Addr          string        // listen address
-	Exec          bool          // run real solvers vs. dry-run
-	WorkRoot      string        // root dir for emitted files ("" -> OS temp)
-	APIKey        string        // required payload api_key ("" -> auth disabled)
-	CORSOrigins   []string      // browser origins allowed via CORS (nil -> CORS disabled)
-	SolverTimeout time.Duration // per-run solver budget (always > 0)
-	EnvFile       string        // .env path that was consulted
-	EnvLoaded     bool          // whether that file existed and was read
-	ShowVersion   bool          // -version: print the build version and exit
+	Addr           string        // listen address
+	Exec           bool          // run real solvers vs. dry-run
+	WorkRoot       string        // root dir for emitted files ("" -> OS temp)
+	APIKey         string        // required payload api_key ("" -> auth disabled)
+	CallbackSecret string        // sent as X-Callback-Secret with each callback
+	CORSOrigins    []string      // browser origins allowed via CORS (nil -> CORS disabled)
+	SolverTimeout  time.Duration // per-run solver budget (always > 0)
+	EnvFile        string        // .env path that was consulted
+	EnvLoaded      bool          // whether that file existed and was read
+	ShowVersion    bool          // -version: print the build version and exit
 }
 
 // Parse resolves configuration from os.Args, exiting the process on a flag
@@ -103,6 +104,7 @@ func ParseArgs(args []string) (Config, error) {
 	exec := fs.Bool("exec", env.Bool(get("EXEC", ""), false), "actually run simulators (needs pypsa/calliope/adopt on PATH); default is dry-run")
 	workRoot := fs.String("work", get("WORK", ""), "root dir for emitted files (default: OS temp)")
 	apiKey := fs.String("api-key", get("API_KEY", ""), "require this api_key in every request payload (default: no authentication)")
+	callbackSecret := fs.String("callback-secret", get("CALLBACK_SECRET", ""), "sent as the X-Callback-Secret header when a job posts its result to its callback_url")
 	corsOrigins := fs.String("cors-origins", get("CORS_ORIGINS", ""), `comma-separated browser origins allowed via CORS: exact origins, "*", or subdomain wildcards like https://*.example.com (default: CORS disabled)`)
 	solverTimeout := fs.Duration("solver-timeout", solverTimeoutDefault, "per-run solver budget, a Go duration such as 30m or 1h30m; a run exceeding it is aborted")
 	showVersion := fs.Bool("version", false, "print the build version and exit")
@@ -114,15 +116,16 @@ func ParseArgs(args []string) (Config, error) {
 		return Config{}, fail("invalid -solver-timeout %s: the solver budget must be positive", *solverTimeout)
 	}
 	return Config{
-		Addr:          *addr,
-		Exec:          *exec,
-		WorkRoot:      *workRoot,
-		APIKey:        *apiKey,
-		CORSOrigins:   splitList(*corsOrigins),
-		SolverTimeout: *solverTimeout,
-		EnvFile:       *envFile,
-		EnvLoaded:     loaded,
-		ShowVersion:   *showVersion,
+		Addr:           *addr,
+		Exec:           *exec,
+		WorkRoot:       *workRoot,
+		APIKey:         *apiKey,
+		CallbackSecret: *callbackSecret,
+		CORSOrigins:    splitList(*corsOrigins),
+		SolverTimeout:  *solverTimeout,
+		EnvFile:        *envFile,
+		EnvLoaded:      loaded,
+		ShowVersion:    *showVersion,
 	}, nil
 }
 

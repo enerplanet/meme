@@ -23,14 +23,14 @@ func writeEnv(t *testing.T, body string) string {
 // The core promise: CLI flag > .env file > built-in default.
 func TestParseArgsPrecedence(t *testing.T) {
 	t.Setenv("MEME_ENV_FILE", "")
-	envPath := writeEnv(t, "ADDR=:17001\nEXEC=true\nWORK=/from/env\nAPI_KEY=env-secret\n")
+	envPath := writeEnv(t, "ADDR=:17001\nEXEC=true\nWORK=/from/env\nAPI_KEY=env-secret\nCALLBACK_SECRET=env-cb\n")
 
 	// .env supplies values; no matching flags -> .env wins over defaults.
 	cfg, err := ParseArgs([]string{"-env-file", envPath})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.Addr != ":17001" || !cfg.Exec || cfg.WorkRoot != "/from/env" || cfg.APIKey != "env-secret" {
+	if cfg.Addr != ":17001" || !cfg.Exec || cfg.WorkRoot != "/from/env" || cfg.APIKey != "env-secret" || cfg.CallbackSecret != "env-cb" {
 		t.Errorf("env layer: got %+v", cfg)
 	}
 	if !cfg.EnvLoaded {

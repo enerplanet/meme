@@ -83,13 +83,14 @@ func main() {
 	}
 
 	handler := api.NewServer(api.Server{
-		Executor:   service.NewExecutor(runner, maxParallelJobs),
-		WorkRoot:   cfg.WorkRoot,
-		Store:      store,
-		JobContext: jobCtx,
-		APIKey:     cfg.APIKey,
-		CORS:       corsCfg,
-		Version:    buildVersion(),
+		Executor:       service.NewExecutor(runner, maxParallelJobs),
+		WorkRoot:       cfg.WorkRoot,
+		Store:          store,
+		JobContext:     jobCtx,
+		APIKey:         cfg.APIKey,
+		CallbackSecret: cfg.CallbackSecret,
+		CORS:           corsCfg,
+		Version:        buildVersion(),
 	})
 
 	server := &http.Server{

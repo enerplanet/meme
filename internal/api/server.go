@@ -49,6 +49,8 @@ type Server struct {
 	APIKey     string
 	CORS       CORSConfig
 	Version    string
+	// sent as X-Callback-Secret when a job posts its result to its callback_url
+	CallbackSecret string
 }
 
 // NewServer returns an http.Handler exposing (also aliased under /v1/):

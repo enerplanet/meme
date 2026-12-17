@@ -47,10 +47,40 @@ type JobRecord struct {
 	created  time.Time
 	started  time.Time
 	finished time.Time
+
+	cancel    context.CancelFunc // stops the job's runs, see Cancel
+	cancelled bool
 }
 
 // ID returns the job identifier.
 func (j *JobRecord) ID() string { return j.id }
+
+// SetCancel keeps the function that stops the job's runs.
+func (j *JobRecord) SetCancel(cancel context.CancelFunc) {
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	j.cancel = cancel
+}
+
+// Cancel stops a queued or running job (the solver is killed). False when the
+// job had already finished or cannot be stopped.
+func (j *JobRecord) Cancel() bool {
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	if j.state.Done() || j.cancel == nil {
+		return false
+	}
+	j.cancelled = true
+	j.cancel()
+	return true
+}
+
+// Cancelled reports whether Cancel stopped the job.
+func (j *JobRecord) Cancelled() bool {
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	return j.cancelled
+}
 
 // Dir returns the job's work directory.
 func (j *JobRecord) Dir() string { return j.dir }

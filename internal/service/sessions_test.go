@@ -4,6 +4,7 @@
 package service_test
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -39,4 +40,26 @@ func TestSessions(t *testing.T) {
 		time.Sleep(5 * time.Millisecond)
 	}
 	t.Fatal("the session of a collected job should be gone")
+}
+
+func TestCancel(t *testing.T) {
+	rec := service.NewJobStore().Create(model.TargetPyPSA, t.TempDir(), nil)
+	if rec.Cancel() {
+		t.Fatal("a job without a cancel func can't be cancelled")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	rec.SetCancel(cancel)
+	rec.Start()
+	if !rec.Cancel() || ctx.Err() == nil || !rec.Cancelled() {
+		t.Fatal("cancel should stop the running job's context")
+	}
+
+	done := service.NewJobStore().Create(model.TargetPyPSA, t.TempDir(), nil)
+	done.SetCancel(func() {})
+	done.Start()
+	done.Finish(nil, nil, nil)
+	if done.Cancel() || done.Cancelled() {
+		t.Error("a finished job can't be cancelled")
+	}
 }

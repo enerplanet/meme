@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -83,4 +84,67 @@ func TestSimulateBadCallback(t *testing.T) {
 			t.Errorf("callback_url %q: status %d, want 400", bad, code)
 		}
 	}
+}
+
+func TestCancelSession(t *testing.T) {
+	var callbacks atomic.Int32
+	platform := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		callbacks.Add(1)
+	}))
+	t.Cleanup(platform.Close)
+	// never released, so only the cancel ends the run
+	runner := blockingRunner{release: make(chan struct{})}
+	store := service.NewJobStore()
+	srv := httptest.NewServer(api.NewServer(api.Server{Store: store, Executor: service.NewExecutor(runner, 1)}))
+	t.Cleanup(srv.Close)
+
+	payload := withField(t, withField(t, sampleBytes(t), "session_id", 5), "callback_url", platform.URL)
+	if code, body := postStatus(t, srv.URL+"/simulate?target=pypsa", payload); code != http.StatusAccepted {
+		t.Fatalf("status %d body %v", code, body)
+	}
+	rec, _ := store.BySession(5)
+	waitFor(t, func() bool { return rec.View(false).State == service.StateRunning })
+
+	code, body := deleteStatus(t, srv.URL+"/cancel/5")
+	if code != http.StatusOK || body["cancelled"] != true {
+		t.Fatalf("cancel: status %d body %v", code, body)
+	}
+	waitFor(t, func() bool { return rec.View(false).State.Done() })
+	time.Sleep(100 * time.Millisecond)
+	if callbacks.Load() != 0 {
+		t.Error("a cancelled job sends no callback")
+	}
+
+	if code, body = deleteStatus(t, srv.URL+"/cancel/5"); code != http.StatusOK || body["cancelled"] != false {
+		t.Errorf("second cancel: status %d body %v", code, body)
+	}
+	if code, _ = deleteStatus(t, srv.URL+"/cancel/99"); code != http.StatusNotFound {
+		t.Errorf("unknown session: status %d, want 404", code)
+	}
+	if code, _ = deleteStatus(t, srv.URL+"/cancel/abc"); code != http.StatusBadRequest {
+		t.Errorf("bad session: status %d, want 400", code)
+	}
+}
+
+func waitFor(t *testing.T, ok func() bool) {
+	t.Helper()
+	for deadline := time.Now().Add(5 * time.Second); time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
+		if ok() {
+			return
+		}
+	}
+	t.Fatal("timed out")
+}
+
+func deleteStatus(t *testing.T, url string) (int, map[string]any) {
+	t.Helper()
+	req, _ := http.NewRequest(http.MethodDelete, url, nil)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var out map[string]any
+	_ = json.NewDecoder(resp.Body).Decode(&out)
+	return resp.StatusCode, out
 }

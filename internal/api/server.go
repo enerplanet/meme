@@ -63,6 +63,7 @@ type Server struct {
 //	POST /simulate?target=        submit an async job -> 202 {id, ...}
 //	GET  /jobs/{id}/status        job state + console log + per-run errors
 //	GET  /jobs/{id}               zipped result bundle once finished
+//	DELETE /cancel/{session_id}   stop the job of a platform session
 //
 // ?target= accepts a single target ("pypsa"), a comma-separated list
 // ("pypsa,calliope"), or "all": one request validates/emits/runs every
@@ -112,6 +113,7 @@ func NewServer(s Server) http.Handler {
 	route("POST /simulate", s.handleSubmit)
 	route("GET /jobs/{id}/status", s.handleStatus)
 	route("GET /jobs/{id}", s.handleResult)
+	route("DELETE /cancel/{session_id}", s.handleCancel)
 	if s.CORS.enabled() {
 		return newCORSHandler(s.CORS, mux)
 	}

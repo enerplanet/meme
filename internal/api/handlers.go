@@ -5,6 +5,7 @@ package api
 
 import (
 	"bytes"
+	"context"
 	"crypto/subtle"
 	"encoding/json"
 	"fmt"
@@ -13,6 +14,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/enerplanet/meme/internal/model"
@@ -144,9 +146,13 @@ func (s Server) handleSubmit(w http.ResponseWriter, r *http.Request) {
 	if job.SessionID != 0 {
 		s.Store.Link(job.SessionID, rec)
 	}
+	ctx, cancel := context.WithCancel(s.JobContext)
+	rec.SetCancel(cancel)
 	go func() {
-		s.Executor.Execute(s.JobContext, rec, job, targets)
-		if job.CallbackURL != "" {
+		defer cancel()
+		s.Executor.Execute(ctx, rec, job, targets)
+		// the platform cancelled it itself, so it isn't waiting for a callback
+		if job.CallbackURL != "" && !rec.Cancelled() {
 			s.notify(rec, job)
 		}
 	}()
@@ -165,6 +171,24 @@ func (s Server) handleSubmit(w http.ResponseWriter, r *http.Request) {
 		resp["session_id"] = job.SessionID
 	}
 	writeJSONResp(w, http.StatusAccepted, resp)
+}
+
+// handleCancel stops the job of a platform session and kills its solver. The
+// platform takes 200 and 404 as done.
+func (s Server) handleCancel(w http.ResponseWriter, r *http.Request) {
+	sessionID, err := strconv.ParseInt(r.PathValue("session_id"), 10, 64)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "session_id must be a number")
+		return
+	}
+	rec, ok := s.Store.BySession(sessionID)
+	if !ok {
+		writeError(w, http.StatusNotFound, "session not found")
+		return
+	}
+	writeJSONResp(w, http.StatusOK, map[string]any{
+		"session_id": sessionID, "id": rec.ID(), "cancelled": rec.Cancel(),
+	})
 }
 
 func (s Server) handleStatus(w http.ResponseWriter, r *http.Request) {

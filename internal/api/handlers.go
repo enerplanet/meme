@@ -134,9 +134,12 @@ func (s Server) handleSubmit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	rec := s.Store.Create(model.Target(strings.Join(targetNames(targets), ",")), dir, warnings)
+	if job.SessionID != 0 {
+		s.Store.Link(job.SessionID, rec)
+	}
 	go s.Executor.Execute(s.JobContext, rec, job, targets)
 
-	writeJSONResp(w, http.StatusAccepted, map[string]any{
+	resp := map[string]any{
 		"scheduled":  true,
 		"id":         rec.ID(),
 		"state":      service.StateQueued,
@@ -144,7 +147,12 @@ func (s Server) handleSubmit(w http.ResponseWriter, r *http.Request) {
 		"warnings":   warnings,
 		"status_url": "/jobs/" + rec.ID() + "/status",
 		"result_url": "/jobs/" + rec.ID(),
-	})
+	}
+	// the platform reads its run id back from session_id
+	if job.SessionID != 0 {
+		resp["session_id"] = job.SessionID
+	}
+	writeJSONResp(w, http.StatusAccepted, resp)
 }
 
 func (s Server) handleStatus(w http.ResponseWriter, r *http.Request) {

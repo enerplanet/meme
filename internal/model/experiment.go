@@ -437,4 +437,6 @@ type Job struct {
 	APIKey     string     `json:"api_key,omitempty"`
 	Model      Model      `json:"model"`
 	Experiment Experiment `json:"experiment"`
+	// the platform's id for the run, echoed back and used to cancel it
+	SessionID int64 `json:"session_id,omitempty"`
 }

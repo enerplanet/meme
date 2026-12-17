@@ -77,8 +77,10 @@ RUN uv venv --python 3.8 --python-preference only-managed /opt/calliope-0.6-venv
 
 # storcito ships its own adopt_net0, so it gets a venv and doesn't clash with the pypi one.
 # empty skips it, .env.ccus sets the pinned git url.
-# the mirror is private: the gh_token secret is only seen by this git fetch, not kept in the image
+# the mirror is private: the gh_token secret is only seen by this git fetch, not kept in the image.
+# coati turns the results into json after the run (internal/scripts/storcito_run.py)
 ARG STORCITO_PACKAGE=""
+ARG COATI_PACKAGE="enerplanet-coati @ git+https://github.com/enerplanet/Coati@71c213c979cd9898e3557fec54841afb74af930b"
 RUN --mount=type=secret,id=gh_token,required=false \
     if [ -n "$STORCITO_PACKAGE" ]; then \
         if [ -s /run/secrets/gh_token ]; then \
@@ -87,10 +89,10 @@ RUN --mount=type=secret,id=gh_token,required=false \
                 GIT_CONFIG_VALUE_0="https://github.com/"; \
         fi \
         && uv venv --python /usr/local/bin/python3 /opt/storcito-venv \
-        && uv pip install --python /opt/storcito-venv/bin/python --no-cache "$STORCITO_PACKAGE" \
+        && uv pip install --python /opt/storcito-venv/bin/python --no-cache "$STORCITO_PACKAGE" "$COATI_PACKAGE" \
         && printf '#!/bin/sh\nexec /opt/storcito-venv/bin/python "$@"\n' > /usr/local/bin/storcito-python \
         && chmod +x /usr/local/bin/storcito-python \
-        && storcito-python -c "from storcito.model_api import ModelApi"; \
+        && storcito-python -c "from storcito.model_api import ModelApi; import coati"; \
     fi
 
 # Sanity-check that every framework and the solver import/resolve cleanly.

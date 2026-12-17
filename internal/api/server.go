@@ -53,7 +53,7 @@ type Server struct {
 
 // NewServer returns an http.Handler exposing (also aliased under /v1/):
 //
-//	GET  /healthz                 liveness and the build version
+//	GET  /healthz                 liveness and the build version (also /health)
 //	GET  /capabilities            targets, default targets, aliases, framework
 //	                              versions, capability matrix (target -> feature -> bool)
 //	POST /validate?target=        validate a Job (warnings or 4xx)
@@ -90,9 +90,12 @@ func NewServer(s Server) http.Handler {
 			mux.HandleFunc(method+" /v1"+path, h)
 		}
 	}
-	route("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+	health := func(w http.ResponseWriter, r *http.Request) {
 		writeJSONResp(w, http.StatusOK, map[string]string{"status": "ok", "version": s.Version})
-	})
+	}
+	route("GET /healthz", health)
+	// the platform's webservice registry pings /health
+	route("GET /health", health)
 	route("GET /capabilities", func(w http.ResponseWriter, r *http.Request) {
 		writeJSONResp(w, http.StatusOK, map[string]any{
 			"targets":         target.Names(),    // every selectable target

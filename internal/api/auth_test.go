@@ -62,7 +62,7 @@ func TestAPIKeyEnforced(t *testing.T) {
 	if code, body := postStatus(t, srv.URL+"/validate?target=pypsa", withKey(t, payload, "s3cret")); code != http.StatusOK || body["valid"] != true {
 		t.Errorf("correct key must pass: status %d body %v", code, body)
 	}
-	for _, path := range []string{"/healthz", "/capabilities"} {
+	for _, path := range []string{"/healthz", "/health", "/capabilities"} {
 		if resp, _ := http.Get(srv.URL + path); resp.StatusCode != http.StatusOK {
 			t.Errorf("GET %s must stay reachable, status %d", path, resp.StatusCode)
 		}

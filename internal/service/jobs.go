@@ -196,12 +196,31 @@ func nonZero(t time.Time) *time.Time {
 
 // JobStore is an in-memory registry of jobs keyed by id.
 type JobStore struct {
-	mu   sync.RWMutex
-	jobs map[string]*JobRecord
+	mu       sync.RWMutex
+	jobs     map[string]*JobRecord
+	sessions map[int64]string // platform session id -> job id
 }
 
 // NewJobStore returns an empty store.
-func NewJobStore() *JobStore { return &JobStore{jobs: map[string]*JobRecord{}} }
+func NewJobStore() *JobStore {
+	return &JobStore{jobs: map[string]*JobRecord{}, sessions: map[int64]string{}}
+}
+
+// Link maps a platform session to a job. A rerun of the same session points
+// it at the newer job.
+func (s *JobStore) Link(sessionID int64, rec *JobRecord) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.sessions[sessionID] = rec.id
+}
+
+// BySession looks a job up by its platform session id.
+func (s *JobStore) BySession(sessionID int64) (*JobRecord, bool) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	rec, ok := s.jobs[s.sessions[sessionID]]
+	return rec, ok
+}
 
 // Create registers a new queued job rooted at dir.
 func (s *JobStore) Create(target model.Target, dir string, warnings []string) *JobRecord {
@@ -253,6 +272,11 @@ func (s *JobStore) sweep(cutoff time.Time) {
 		if rec.doneBefore(cutoff) {
 			victims = append(victims, rec)
 			delete(s.jobs, id)
+		}
+	}
+	for sid, id := range s.sessions {
+		if _, ok := s.jobs[id]; !ok {
+			delete(s.sessions, sid)
 		}
 	}
 	s.mu.Unlock()

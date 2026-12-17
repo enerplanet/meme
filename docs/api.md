@@ -16,6 +16,8 @@ is also served under `/v1/` (`/v1/simulate`, …). Errors use one envelope:
 | `POST /simulate?target=…` | validate, then schedule an asynchronous job that emits and runs each target | `202` with the job id |
 | `GET /jobs/{id}/status` | job state, warnings, console log, per-run results | `200` |
 | `GET /jobs/{id}` | the zipped result bundle, once the job is done | `200 application/zip` (`409` while running) |
+| `GET /health` | same as `/healthz`, for the platform's webservice registry | `200` |
+| `DELETE /cancel/{session_id}` | stop the job of a platform session | `200 {"cancelled": true}` (`404` unknown session) |
 
 ## Selecting targets
 
@@ -97,6 +99,20 @@ marked `failed` if any target failed, and the bundle still carries every
 target that ran. Validation happens up front for every requested target, so
 a hard rejection returns `422` at submit time, before any solver starts.
 Jobs are kept in memory and garbage-collected 24 h after they finish.
+
+## Platform callback
+
+The platform's dispatcher adds two optional top-level fields to the
+`/simulate` payload:
+
+- `session_id`: its numeric id for the run. The `202` echoes it, and
+  `DELETE /cancel/{session_id}` stops that job and kills its solver.
+- `callback_url`: an absolute `http(s)` URL. When the job finishes, the server
+  posts a multipart form there: `session_id`, and either the result bundle as
+  `file` or `status=failed` with `error_message`. The `X-Callback-Secret`
+  header carries `CALLBACK_SECRET`. Network errors and `5xx` are retried
+  after 10 s, 1 min and 5 min, a `4xx` is final. A cancelled job sends no
+  callback, and the outcome is appended to the job log.
 
 ## Result bundle
 
